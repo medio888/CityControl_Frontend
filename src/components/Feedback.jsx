@@ -1,24 +1,30 @@
-// Мелкие общие компоненты: загрузка, ошибка, пустой список, заголовок страницы
-export function Loading({ cards = 0 }) {
+﻿export function Loading({ cards = 0 }) {
   if (cards) {
     return (
       <div className="row g-4">
         {Array.from({ length: cards }, (_, i) => (
-          <div className="col-sm-6 col-lg-4" key={i}><div className="skeleton" /></div>
+          <div className="col-sm-6 col-lg-4" key={i}>
+            <div className="skeleton" />
+          </div>
         ))}
       </div>
     )
   }
+
   return (
     <div className="text-center py-5 text-muted">
-      <div className="spinner-border spinner-border-sm me-2" role="status" />
-      Загрузка…
+      <div
+        className="spinner-border spinner-border-sm me-2"
+        role="status"
+      />
+      Загрузка...
     </div>
   )
 }
 
 export function ErrorAlert({ children }) {
   if (!children) return null
+
   return (
     <div className="alert alert-danger d-flex gap-2 align-items-start">
       <i className="bi bi-exclamation-circle-fill mt-1" />
@@ -29,6 +35,7 @@ export function ErrorAlert({ children }) {
 
 export function SuccessAlert({ children }) {
   if (!children) return null
+
   return (
     <div className="alert alert-success d-flex gap-2 align-items-start">
       <i className="bi bi-check-circle-fill mt-1" />
@@ -53,7 +60,12 @@ export function PageHead({ title, subtitle, children }) {
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
       </div>
-      {children && <div className="d-flex flex-wrap gap-2">{children}</div>}
+
+      {children && (
+        <div className="d-flex flex-wrap gap-2">
+          {children}
+        </div>
+      )}
     </div>
   )
 }
